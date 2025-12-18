@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wishlist</title>
+    <style>
+        body { font-family: Arial; padding: 30px; background:#fcfcfc; }
+        .item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+        .empty {
+            font-size: 18px;
+            color: #888;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>My Wishlist ❤️</h2>
+
+{% if items %}
+    {% for p in items %}
+        <div class="item">
+            <h3>{{ p.name }}</h3>
+            <p>Price: ₹{{ p.price }}</p>
+            <a href="{{ url_for('remove_from_wishlist', pid=p.id) }}">
+                ❌ Remove
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="empty">No items in wishlist</div>
+{% endif %}
+
+<a href="{{ url_for('home') }}">← Back to Home</a>
+
+</body>
+</html>

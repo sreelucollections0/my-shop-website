@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sreelu Collections | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .close {
+            text-align: right;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .logo {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f1f1f1;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .tabs div {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #e6e6e6;
+        }
+
+        .tabs .active {
+            background: #ffffff;
+            color: #b073b8;
+        }
+
+        label {
+            font-size: 14px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .row a {
+            color: #b073b8;
+            text-decoration: none;
+        }
+
+        .btn {
+            width: 100%;
+            background: #b073b8;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #b073b8;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #b073b8;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 16px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="close" onclick="window.location.href='{{ url_for('home') }}'">✕</div>
+
+    <div class="logo">Sreelu Collections</div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <div id="loginTab" class="active" onclick="showLogin()">LOGIN</div>
+        <div id="registerTab" onclick="showRegister()">REGISTER</div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm">
+        <label>Username or email address *</label>
+        <input type="text" placeholder="Enter username or email">
+
+        <label>Password *</label>
+        <input type="password" placeholder="Enter password">
+
+        <div class="row">
+            <label><input type="checkbox"> Remember me</label>
+            <a href="#">Forget password ?</a>
+        </div>
+
+        <button class="btn">LOG IN</button>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="registerForm" class="hidden">
+        <label>Full Name *</label>
+        <input type="text" placeholder="Enter full name">
+
+        <label>Email *</label>
+        <input type="email" placeholder="Enter email">
+
+        <label>Phone Number *</label>
+        <input type="tel" placeholder="Enter phone number">
+
+        <label>Password *</label>
+        <input type="password" placeholder="Create password">
+
+        <label>Confirm Password *</label>
+        <input type="password" placeholder="Confirm password">
+
+        <button class="btn">REGISTER</button>
+    </form>
+
+</div>
+
+<a class="whatsapp" href="https://wa.me/918978547727" target="_blank">
+    How can I help you?
+</a>
+
+<script>
+function showLogin() {
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("loginTab").classList.add("active");
+    document.getElementById("registerTab").classList.remove("active");
+}
+
+function showRegister() {
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("registerForm").classList.remove("hidden");
+    document.getElementById("loginTab").classList.remove("active");
+    document.getElementById("registerTab").classList.add("active");
+}
+</script>
+
+</body>
+</html>

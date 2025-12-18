@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sreelu Collections</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <style>
+        body {
+            margin: 0;
+            background: #fcfcfc;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        /* TOP ICONS */
+        .top-icons-left,
+        .top-icons-right {
+            position: fixed;
+            top: 12px;
+            display: flex;
+            gap: 14px;
+            z-index: 1000;
+        }
+        .top-icons-left { left: 20px; }
+        .top-icons-right { right: 20px; }
+
+        .top-icons-left a,
+        .top-icons-right a {
+            font-size: 18px;
+            background: #ffffff;
+            color: #333;
+            padding: 10px 12px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* SEARCH BAR */
+        .search-bar {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 420px;
+            background: #ffffff;
+            padding: 12px 15px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            display: none;
+            z-index: 2000;
+        }
+
+        .search-bar input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-bar.active {
+            display: block;
+        }
+
+        /* HERO */
+        .hero {
+            margin-top: 60px;
+            padding: 65px 20px 55px;
+            text-align: center;
+            background: linear-gradient(135deg, #6a4c75, #c992ce, #b073b8);
+        }
+
+        .brand-card {
+            padding: 22px 34px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 18px 40px rgba(0,0,0,.25);
+            display: inline-block;
+        }
+
+        .brand-name {
+            font-size: 52px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            background: linear-gradient(90deg, #000, #333);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .tagline {
+            margin-top: 10px;
+            font-size: 18px;
+            font-style: italic;
+            color: #f2e9f6;
+        }
+
+        /* SOCIAL ICONS */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px 0;
+            background: #fff;
+        }
+
+        .social-icons a {
+            width: 60px;
+            height: 60px;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            text-decoration: none;
+        }
+
+        .whatsapp { color: #58b193; }
+        .instagram { color: #E1306C; }
+        .youtube { color: #FF0000; }
+
+        /* CATEGORIES */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            padding-bottom: 60px;
+        }
+
+        .category-box {
+            width: 230px;
+            padding: 30px 20px;
+            background: #fff;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+        }
+
+        .category-box a {
+            font-size: 22px;
+            font-weight: 600;
+            color: #222;
+            text-decoration: none;
+        }
+
+        .category-box span {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 85%;
+            height: 100%;
+            background: #fff;
+            transition: left 0.4s ease;
+            z-index: 3000;
+            padding: 20px;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.25);
+        }
+
+        .mobile-menu.active { left: 0; }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 15px 5px;
+            border-bottom: 1px solid #eee;
+            text-decoration: none;
+            color: #222;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP LEFT -->
+<div class="top-icons-left">
+    <a onclick="openMenu()">⋮</a>
+    <a onclick="toggleSearch()"><i class="fa-solid fa-magnifying-glass"></i></a>
+</div>
+
+<!-- TOP RIGHT -->
+<div class="top-icons-right">
+    <a href="{{ url_for('wishlist') }}"><i class="fa-regular fa-heart"></i></a>
+    <a href="{{ url_for('cart') }}"><i class="fa-solid fa-bag-shopping"></i></a>
+    <a href="{{ url_for('profile') }}"><i class="fa-regular fa-user"></i></a>
+</div>
+
+<!-- SEARCH BAR -->
+<div id="searchBar" class="search-bar">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search products and press Enter"
+        onkeydown="searchProducts(event)"
+    >
+</div>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="mobile-menu">
+    <div class="menu-header">
+        <span>MENU</span>
+        <span onclick="closeMenu()">✕</span>
+    </div>
+
+    <a href="{{ url_for('home') }}">HOME</a>
+    <a href="{{ url_for('track') }}">TRACK ORDER</a>
+    <a href="{{ url_for('about') }}">ABOUT US</a>
+    <a href="{{ url_for('contact') }}">CONTACT US</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="brand-card">
+        <h1 class="brand-name">SREELU COLLECTIONS</h1>
+        <div class="tagline">Where Traditional Meets Style</div>
+    </div>
+</div>
+
+<!-- SOCIAL ICONS -->
+<div class="social-icons">
+    <a class="whatsapp" href="https://wa.me/918978547727" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a class="instagram" href="https://www.instagram.com/sreelu_collections_" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a class="youtube" href="https://youtube.com/@sreelukancharla?si=RRVGFGHl1Q0wrUbX" target="_blank">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+</div>
+
+<!-- CATEGORIES (UPDATED LINKS ONLY) -->
+<div class="categories">
+    <div class="category-box">
+        <a href="{{ url_for('products', category='saree') }}">Sarees</a>
+        <span>Grace in every weave</span>
+    </div>
+
+    <div class="category-box">
+        <a href="{{ url_for('products', category='panchaloham') }}">Panchaloham</a>
+        <span>Divine handcrafted art</span>
+    </div>
+
+    <div class="category-box">
+        <a href="{{ url_for('products', category='meenakari') }}">Meena Kari</a>
+        <span>Traditional jewellery beauty</span>
+    </div>
+
+    <div class="category-box">
+        <a href="{{ url_for('products', category='home') }}">Home Essentials</a>
+        <span>Natural & handmade care</span>
+    </div>
+</div>
+
+<script>
+function openMenu() {
+    document.getElementById("mobileMenu").classList.add("active");
+}
+
+function closeMenu() {
+    document.getElementById("mobileMenu").classList.remove("active");
+}
+
+function toggleSearch() {
+    const bar = document.getElementById("searchBar");
+    bar.classList.toggle("active");
+    document.getElementById("searchInput").focus();
+}
+
+function searchProducts(event) {
+    if (event.key === "Enter") {
+        const query = document.getElementById("searchInput").value.trim();
+        if (query !== "") {
+            window.location.href = `/products?q=${encodeURIComponent(query)}`;
+        }
+    }
+}
+</script>
+
+</body>
+</html>

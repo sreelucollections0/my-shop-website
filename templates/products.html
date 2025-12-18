@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .product-actions a {
+            font-size: 14px;
+            text-decoration: none;
+            color: #6a1b9a;
+            cursor: pointer;
+        }
+
+        .product-actions a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SEARCH BAR -->
+<form method="get" action="/products" style="margin-bottom:20px;">
+    {% if category %}
+        <input type="hidden" name="category" value="{{ category }}">
+    {% endif %}
+
+    <input
+        type="text"
+        name="q"
+        placeholder="Search products..."
+        value="{{ query or '' }}"
+        style="padding:8px; width:220px;"
+    >
+    <button type="submit" style="padding:8px;">Search</button>
+</form>
+
+<div class="products-container">
+
+{% for p in products %}
+    <div class="product">
+
+        <!-- PRODUCT IMAGE -->
+        <img
+            src="{{ url_for('static', filename='images/' + p.image) }}"
+            width="200"
+            alt="{{ p.name }}"
+        >
+
+        <h3>{{ p.name }}</h3>
+        <p>Price: ₹{{ p.price }}</p>
+
+        <!-- ACTIONS -->
+        <div class="product-actions">
+            <a href="/add_to_cart/{{ p.id }}">🛒 Add to Cart</a>
+            <a href="/add_to_wishlist/{{ p.id }}">❤️ Favourite</a>
+            <a onclick="shareProduct('{{ p.name }}')">🔗 Share</a>
+        </div>
+
+    </div>
+{% endfor %}
+
+</div>
+
+{% if products|length == 0 %}
+    <p>No products found</p>
+{% endif %}
+
+<br>
+<a href="/">Back to Home</a>
+&nbsp;&nbsp;
+<a href="/cart">Go to Cart</a>
+
+<script>
+function shareProduct(name) {
+    const text = "Check out this product: " + name;
+    const url = window.location.href;
+
+    if (navigator.share) {
+        navigator.share({
+            title: name,
+            text: text,
+            url: url
+        });
+    } else {
+        alert("Copy this link to share:\n" + url);
+    }
+}
+</script>
+
+</body>
+</html>
