@@ -1,0 +1,37 @@
+/* ===== BANNER SECTION (REAL BANNERS) ===== */
+.promo-section {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 40px 20px;
+    background: #ffffff;
+    flex-wrap: wrap;
+}
+
+.banner-wrap {
+    width: 380px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.15);
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
+}
+
+.banner-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.banner-wrap:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.22);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .banner-wrap {
+        width: 95%;
+    }
+}
